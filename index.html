@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbería: turnos y tarjeta de cortes</title>
+<meta name="claude:search" content="Demostración de una página para barbería. El cliente crea su tarjeta de cortes con código QR y reserva turnos; el barbero ve la agenda y marca sellos. Colores verde botella y blanco con poste de barbero.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,700;1,800&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#eef1ec;--panel:#fff;--tinta:#173029;--verde:#1f5443;--sobre:#fff;--rojo:#b8323a;--linea:#c5cec6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--fondo:#0f1c18;--panel:#182a24;--tinta:#e8efe9;--verde:#7cc4a8;--sobre:#0f1c18;--rojo:#e8737a;--linea:#35493f;color-scheme:dark}}
+:root[data-theme="dark"]{--fondo:#0f1c18;--panel:#182a24;--tinta:#e8efe9;--verde:#7cc4a8;--sobre:#0f1c18;--rojo:#e8737a;--linea:#35493f;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 Karla,system-ui,sans-serif}
+.poste{height:12px;background:repeating-linear-gradient(135deg,#b8323a 0 14px,#fff 14px 28px,#24508f 28px 42px,#fff 42px 56px)}
+main{max-width:460px;margin:auto;padding:20px 16px}
+h1,h2{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 12px}
+nav{display:flex;gap:6px;margin:12px 0 20px}
+button,input,select{font:inherit;width:100%;padding:11px;border-radius:6px;border:1px solid var(--linea);background:var(--panel);color:var(--tinta)}
+button{background:var(--verde);color:var(--sobre);border:0;font-weight:700;cursor:pointer}
+nav button{background:var(--panel);color:var(--tinta);border:1px solid var(--linea)}
+nav button[aria-pressed="true"]{background:var(--verde);color:var(--sobre)}
+input,select{margin-bottom:10px}
+section{margin-bottom:24px}
+.tarjeta{background:var(--panel);border:2px solid var(--verde);border-radius:12px;padding:16px}
+.sellos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.sellos span{aspect-ratio:1;border:2px dashed var(--linea);border-radius:50%;display:grid;place-items:center}
+.sellos span.si{border:2px solid var(--rojo);color:var(--rojo);font-size:1.4rem;transform:rotate(-12deg)}
+#qr{background:#fff;padding:12px;width:max-content;margin:12px auto 0}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--linea);padding:8px 0}
+.fila button{width:auto;padding:6px 10px}
+[hidden]{display:none!important}
+.lema{margin:0}
+.tarjeta{background:#173f33;color:#fff;border:3px double #d9b566;box-shadow:0 8px 20px #0003}
+.tarjeta .sellos span{border-color:#ffffff66;font-weight:700}
+.tarjeta .sellos span.si{background:#fff;border-color:#d9b566;color:#b8323a}
+.tarjeta button{background:#d9b566;color:#173029}
+.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
+.horas button{background:var(--panel);color:var(--tinta);border:1px solid var(--linea)}
+.horas button[aria-pressed="true"]{background:var(--verde);color:var(--sobre)}
+.horas button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+h1,h2{font-family:Oswald,system-ui,sans-serif;font-weight:600}
+h2{font-size:1.35rem}
+.portada{background:#10261f;color:#f6f1e4;text-align:center;padding:30px 16px 26px;border-bottom:3px solid #c9a45c}
+.portada svg{width:44px;height:44px;stroke:#c9a45c;fill:none;stroke-width:1.6;stroke-linecap:round}
+.portada h1{font-size:2.4rem;margin:8px 0 4px;color:#f6f1e4}
+.lema{color:#d9c99f}
+nav{gap:0;border-bottom:1px solid var(--linea);margin:0 0 20px}
+nav button,nav button[aria-pressed="true"]{background:none;color:var(--tinta);border:0;border-bottom:3px solid transparent;border-radius:0}
+nav button[aria-pressed="true"]{border-bottom-color:#c9a45c}
+nav button[aria-pressed="false"]{opacity:.65}
+form:not(#manual),#panel section{background:var(--panel);border:1px solid var(--linea);border-radius:10px;padding:18px}
+input,select{margin-top:4px;min-height:46px}
+button{min-height:44px;transition:filter .15s}
+button:hover:not(:disabled){filter:brightness(1.12)}
+:focus-visible{outline:3px solid #c9a45c;outline-offset:2px}
+.tarjeta{background:linear-gradient(150deg,#1b4436,#0d211b);border:1px solid #c9a45c;outline:1px solid #c9a45c66;outline-offset:-7px;border-radius:14px;padding:22px}
+.tarjeta h2{color:#e6cf96}
+#qr{border-radius:8px}
+#aviso:empty{display:none}
+html:root:root{--fondo:#050807;--panel:#0e1413;--tinta:#f2f6f4;--verde:#3ef08f;--sobre:#03150b;--rojo:#ff7b80;--linea:#2a3633;color-scheme:dark}
+body{font-family:Barlow,system-ui,sans-serif}
+h1,h2{font-family:Barlow,system-ui,sans-serif;font-style:italic;font-weight:800}
+.poste{display:none}
+.portada{position:relative;background:radial-gradient(circle at 50% 0,#15211d,#050807 70%);border:0;padding:22px 64px 20px;color:#fff}
+.portada svg{stroke:#3ef08f;width:54px;height:54px;filter:drop-shadow(0 0 6px #3ef08f)}
+.portada h1{color:#fff;font-size:2.7rem}
+.lema{color:#c9d2ce}
+.barra{position:absolute;left:18px;top:30px;width:30px;height:120px;border-radius:6px;border-block:12px solid #222a28;background:repeating-linear-gradient(145deg,#c8323c 0 12px,#eee 12px 24px,#27539b 24px 36px,#eee 36px 48px);box-shadow:inset 8px 0 10px #0008,inset -8px 0 10px #0008}
+nav{border:1px solid var(--linea);border-radius:40px;padding:6px;gap:4px;background:var(--panel)}
+nav button,nav button[aria-pressed="true"]{border:0;border-radius:30px;display:flex;gap:6px;align-items:center;justify-content:center;padding:8px 4px;white-space:nowrap}
+nav button[aria-pressed="true"]{background:var(--verde);color:var(--sobre);box-shadow:0 0 14px #3ef08f88}
+nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+form:not(#manual),#panel section,.tarjeta,.resumen{background:linear-gradient(135deg,#0e1413 75%,#12382a);border:1px solid #3ef08f88;outline:0;border-radius:16px;box-shadow:0 8px 24px #3ef08f22}
+.tarjeta h2{color:#fff}
+.tarjeta .sellos span.si{border-color:#3ef08f;background:#3ef08f;color:#03150b}
+button:not(nav button):not(.horas button),.tarjeta button{background:linear-gradient(#5cffa6,#19cf74);color:var(--sobre);border-radius:30px;box-shadow:0 0 12px #3ef08f55}
+input,select{background:#121918;border-radius:10px}
+.horas button{border-radius:30px;padding:6px 0;min-height:38px}
+.horas button[aria-pressed="true"]{background:#0f3323;color:#fff;border-color:#3ef08f;box-shadow:0 0 10px #3ef08f88}
+#v-listo{text-align:center;padding-top:24px}
+.check{width:96px;height:96px;margin:auto;border:4px solid #3ef08f;border-radius:50%;display:grid;place-items:center;font-size:3rem;color:#3ef08f;box-shadow:0 0 20px #3ef08f88}
+.resumen{text-align:left;padding:8px 20px;margin:20px 0;white-space:pre-line;line-height:2}
+#aviso{min-height:1.5em;color:var(--rojo);font-weight:700}
+#nom{background:#121918 url("data:image/svg+xml,%3Csvg%20class%3D%22%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%239fb0aa%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2012a4%204%200%20100-8%204%204%200%20000%208zM4%2021c0-8%2016-8%2016%200%22/%3E%3C/svg%3E") 10px center/18px no-repeat;padding-left:36px}
+#tel{background:#121918 url("data:image/svg+xml,%3Csvg%20class%3D%22%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%239fb0aa%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%204h4l2%205-3%202c2%204%203%205%207%207l2-3%204%202v3c-9%203-19-7-16-16z%22/%3E%3C/svg%3E") 10px center/18px no-repeat;padding-left:36px}
+#pin{background:#121918 url("data:image/svg+xml,%3Csvg%20class%3D%22%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%239fb0aa%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2011h12v10H6zM9%2011V7a3%203%200%20016%200v4%22/%3E%3C/svg%3E") 10px center/18px no-repeat;padding-left:36px}
+.ic{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.icono{position:absolute;top:14px;width:44px!important;padding:8px;background:none!important;box-shadow:none!important;color:#fff!important}
+.icono svg,.portada .icono svg{width:26px;height:26px;stroke:currentColor;filter:none}
+.portada{padding-bottom:28px;overflow:hidden}
+.portada>svg{filter:drop-shadow(0 0 8px #3ef08f)}
+.barra{top:76px;left:14px}
+.sillon{position:absolute;right:4px;bottom:8px;width:62px}
+.portada .sillon{width:62px;height:80px;stroke:#3a4743;fill:#151d1b;filter:none}
+#menu{position:absolute;z-index:5;left:16px;top:60px;width:180px;background:#0e1413;border:1px solid #3ef08f;border-radius:14px;padding:8px;display:grid;gap:6px}
+#registro,#clave{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:12px;align-items:center}
+#registro>*,#clave>*{grid-column:2}
+#registro>.deco,#clave>.deco{grid-column:1;grid-row:1/4;width:76px}
+#registro>button{grid-column:1/-1}
+#reserva{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+#reserva>*{grid-column:1/-1;min-width:0}
+#reserva>label{grid-column:auto}
+.deco{fill:none;stroke:#3ef08f;stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 0 4px #3ef08f)}
+.resumen{backdrop-filter:blur(8px)}
+[id^=v-]:not([hidden]){animation:entra .3s ease-out}
+.check:not([hidden]){animation:pop .5s ease-out}
+button:active:not(:disabled){transform:scale(.96)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.portada>svg{display:block;margin:auto}
+#v-listo{position:relative}
+#v-listo::after{content:"";position:absolute;right:0;top:20px;width:28px;height:130px;border-radius:8px;border-block:14px solid #222a28;background:repeating-linear-gradient(145deg,#c8323c 0 12px,#eee 12px 24px,#27539b 24px 36px,#eee 36px 48px)}
+#aviso{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:430px;margin:auto;background:#10261f;color:#fff;border:1px solid #3ef08f;border-radius:14px;padding:12px}
+#registro>.deco{grid-row:1/5}
+</style>
+</head>
+<body>
+<div class="poste"></div>
+<header class="portada">
+<button type="button" class="icono" id="abrirMenu" aria-label="Menú" style="left:8px"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button type="button" class="icono" id="campana" aria-label="Mi próximo turno" style="right:8px"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V10a6 6 0 0112 0v7l2 1H4zM10 21h4"/></svg></button>
+<div id="menu" hidden><button data-ir="tarjeta">Mi tarjeta</button><button data-ir="turnos">Turnos</button><button data-ir="barbero">Barbero</button></div>
+<svg class="sillon" viewBox="0 0 62 80" stroke-width="2" aria-hidden="true"><rect x="22" y="3" width="24" height="12" rx="5"/><path d="M18 18h30l-3 32H20z"/><rect x="6" y="38" width="16" height="7" rx="3"/><rect x="44" y="38" width="16" height="7" rx="3"/><rect x="13" y="49" width="40" height="11" rx="5"/><path d="M33 60v12M16 76h34"/></svg>
+<div class="barra" aria-hidden="true"></div>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 20 18M8.5 16.2 20 6"/></svg>
+<h1 id="nombreLocal">Barbería</h1>
+<p class="lema">Reserva tu turno y junta sellos por cada corte.</p>
+</header>
+<main>
+<nav><button data-v="tarjeta" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Mi tarjeta</button><button data-v="turnos" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Turnos</button><button data-v="barbero" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-8 16-8 16 0"/></svg>Barbero</button></nav>
+<p id="aviso" role="status"></p>
+
+<div id="v-tarjeta">
+  <form id="registro">
+    <svg class="deco" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8l24-4 3 8M8 13h30v31H8zM8 21h30M23 25l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z"/></svg>
+    <h2>Crea tu tarjeta</h2>
+    <input id="nom" placeholder="Tu nombre" required maxlength="40">
+    <input id="tel" placeholder="Tu celular (10 dígitos)" inputmode="numeric" pattern="[0-9]{10}" required>
+    <input id="llave" type="password" placeholder="Crea tu clave (mínimo 6)" minlength="6" required>
+    <button><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Crear o abrir tarjeta</button>
+  </form>
+  <div id="miTarjeta" class="tarjeta" hidden>
+    <h2 id="quien"></h2>
+    <div class="sellos" id="sellos"></div>
+    <p id="estado"></p>
+    <div id="qr"></div>
+    <p style="text-align:center">Muestra este código al barbero.</p>
+    <button id="salir">Cambiar de cliente</button>
+  </div>
+</div>
+
+<div id="v-turnos" hidden>
+  <form id="reserva">
+  <h2>Separa tu turno</h2>
+    <label>Día<input type="date" id="dia" required></label>
+    <label>Servicio<select id="servicio"><option>Corte ($5)</option></select></label>
+    <span>Hora</span><div class="horas" id="horas"></div>
+    <button><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M8 15l3 3 5-5"/></svg>Reservar turno</button>
+  </form>
+  <div id="misTurnos"></div>
+</div>
+
+<div id="v-listo" hidden>
+  <div class="check">✓</div>
+  <h2 style="font-size:2rem;margin-top:16px">¡Listo!</h2>
+  <p>Tu turno ha sido reservado con éxito.</p>
+  <div class="resumen" id="resumen"></div>
+  <button id="inicio"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg>Volver al inicio</button>
+</div>
+
+<div id="v-barbero" hidden>
+  <form id="clave"><svg class="deco" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M15 20c0-13 20-14 19-1-5-5-13-2-19 1v5c0 8 4 13 9 13s10-5 10-13v-6M17 29c3 3 4-1 7-1s4 4 7 1M10 43c3-5 7-6 10-6M38 43c-3-5-7-6-10-6"/></svg><h2>Acceso del barbero</h2><input id="correo" type="email" placeholder="Correo del barbero" hidden><input id="pin" type="password" inputmode="numeric" placeholder="PIN (prueba: 1234)"><button><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7V4h9v16h-9v-3M3 12h11M10 8l4 4-4 4"/></svg>Entrar</button></form>
+  <div id="panel" hidden>
+    <section><h2>Marcar un corte</h2>
+      <button id="escanear">Escanear QR con la cámara</button>
+      <div id="lector" style="margin:10px 0"></div>
+      <form id="manual"><input id="codigo" placeholder="O escribe el celular del cliente" inputmode="numeric"><button>Marcar corte</button></form>
+    </section>
+    <button id="cerrar" style="margin-bottom:12px">Cerrar sesión</button>
+    <button id="deshacer" hidden style="margin-bottom:20px">Deshacer último sello</button>
+    <section><h2>Agenda</h2><div id="agenda"></div></section>
+  </div>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
+<script>
+// 1) Pega aquí la configuración web de Firebase. Con null funciona en modo de prueba.
+const FIREBASE={apiKey:"AIzaSyAlhH-TB2y1aa6rssMIPouZ_0bZd4R5BRs",authDomain:"basxtian-14a0d.firebaseapp.com",projectId:"basxtian-14a0d",storageBucket:"basxtian-14a0d.firebasestorage.app",messagingSenderId:"524101428448",appId:"1:524101428448:web:531bf33626326bdc705c85"};
+const META=10, ABRE=9, CIERRA=18, PRECIO=5;
+const $=id=>document.getElementById(id);
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const hoy=()=>iso(new Date());
+const futuro=t=>new Date(`${t.dia}T${t.hora}`)>new Date();
+const orden=a=>a.filter(futuro).sort((x,y)=>(x.dia+x.hora).localeCompare(y.dia+y.hora));
+const falla=m=>{throw new Error(m)};
+let yo=null, jefe=false, hora="", anterior=null, camara=null, reloj;
+
+function local(){
+  let db={clientes:{},turnos:[],yo:null};
+  try{db=JSON.parse(localStorage.getItem("barberia2"))||db}catch(e){}
+  const save=()=>{try{localStorage.setItem("barberia2",JSON.stringify(db))}catch(e){}};
+  const ver=id=>db.clientes[id]&&{id,...db.clientes[id]};
+  return {
+    async inicio(){yo=ver(db.yo)||null},
+    async entrar(nombre,tel,clave){const c=db.clientes[tel];
+      if(c&&c.clave!==clave)falla("Clave incorrecta.");
+      db.clientes[tel]??={nombre,tel,clave,sellos:0};db.yo=tel;save();yo=ver(tel)},
+    async salir(){db.yo=null;jefe=false;yo=null;save()},
+    async barbero(c,clave){if(clave!=="1234")falla("PIN incorrecto.");jefe=true},
+    async ocupadas(dia){return db.turnos.filter(t=>t.dia===dia).map(t=>t.hora)},
+    async agenda(){return orden(db.turnos.map(t=>({...t,nombre:db.clientes[t.uid]?.nombre})))},
+    async miTurno(){return orden(db.turnos.filter(t=>t.uid===yo?.id))[0]},
+    async reservar(dia,h){if(db.turnos.some(t=>t.dia===dia&&t.hora===h))falla("Esa hora ya está ocupada.");
+      db.turnos=db.turnos.filter(t=>t.uid!==yo.id);db.turnos.push({uid:yo.id,dia,hora:h});save()},
+    async cancelar(uid){db.turnos=db.turnos.filter(t=>t.uid!==uid);save()},
+    async buscar(tel){return ver(tel)},
+    async cliente(id){return ver(id)},
+    async poner(id,sellos,ultimo){Object.assign(db.clientes[id],{sellos,ultimo});save()}
+  };
+}
+
+function nube(){
+  firebase.initializeApp(FIREBASE);
+  const auth=firebase.auth(), fs=firebase.firestore();
+  const doc=(c,id)=>fs.collection(c).doc(id);
+  const leer=async(c,id)=>{const d=await doc(c,id).get();return d.exists?{id,...d.data()}:null};
+  return {
+    inicio:()=>new Promise(ok=>{const fin=auth.onAuthStateChanged(async u=>{fin();yo=u?await leer("clientes",u.uid):null;ok()})}),
+    async entrar(nombre,tel,clave){
+      const correo=tel+"@clientes.barberia.app";
+      try{await auth.signInWithEmailAndPassword(correo,clave)}
+      catch(e){try{await auth.createUserWithEmailAndPassword(correo,clave)}catch(x){falla("Clave incorrecta o sin conexión.")}}
+      const id=auth.currentUser.uid;
+      if(!await leer("clientes",id))await doc("clientes",id).set({nombre,tel,sellos:0});
+      yo=await leer("clientes",id)},
+    async salir(){await auth.signOut();yo=null;jefe=false},
+    async barbero(correo,clave){
+      await auth.signInWithEmailAndPassword(correo,clave);
+      try{await fs.collection("turnos").get();jefe=true;yo=null}catch(e){await auth.signOut();falla("Esta cuenta no es del barbero.")}},
+    async ocupadas(dia){if(!auth.currentUser)return[];
+      const q=await fs.collection("ocupados").where("dia","==",dia).get();return q.docs.map(d=>d.data().hora)},
+    async agenda(){const q=await fs.collection("turnos").get();return orden(q.docs.map(d=>d.data()))},
+    async miTurno(){const t=yo&&await leer("turnos",yo.id);return t&&futuro(t)?t:null},
+    async reservar(dia,h){
+      const id=`${dia}_${h}`, t=await leer("turnos",yo.id), b=fs.batch();
+      if(t){const viejo=t.dia+"_"+t.hora;if(viejo===id)return;b.delete(doc("ocupados",viejo))}
+      b.set(doc("ocupados",id),{uid:yo.id,dia,hora:h});
+      b.set(doc("turnos",yo.id),{id,uid:yo.id,nombre:yo.nombre,dia,hora:h});
+      try{await b.commit()}catch(e){falla("No se pudo reservar. Puede que esa hora ya esté ocupada.")}},
+    async cancelar(uid){const t=await leer("turnos",uid);if(!t)return;
+      const b=fs.batch();b.delete(doc("turnos",uid));b.delete(doc("ocupados",t.dia+"_"+t.hora));await b.commit()},
+    async buscar(tel){const q=await fs.collection("clientes").where("tel","==",tel).get();return q.empty?null:{id:q.docs[0].id,...q.docs[0].data()}},
+    cliente:id=>leer("clientes",id),
+    poner:(id,sellos,ultimo)=>doc("clientes",id).update({sellos,ultimo})
+  };
+}
+const api=FIREBASE?nube():local();
+
+function avisar(t){$("aviso").textContent=t;clearTimeout(reloj);if(t)reloj=setTimeout(()=>$("aviso").textContent="",4000)}
+const intentar=f=>async e=>{e?.preventDefault();try{await f(e)}catch(x){avisar(x.message||"No se pudo completar. Revisa tu conexión.")}};
+// Pide un segundo toque antes de borrar
+function fila(texto,boton,accion){
+  const d=document.createElement("div"),s=document.createElement("span"),b=document.createElement("button");
+  d.className="fila";s.textContent=texto;b.textContent=boton;
+  b.onclick=intentar(async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent="¿Seguro?";return}await accion();await pintar()});
+  d.append(s,b);return d;
+}
+let vuelta=0;
+async function pintar(){
+  const n=++vuelta, dia=$("dia").value;
+  if(yo)yo=await api.cliente(yo.id);
+  const ocupadas=await api.ocupadas(dia), mio=await api.miTurno(), agenda=jefe?await api.agenda():[];
+  if(n!==vuelta)return;
+  $("registro").hidden=!!yo;$("miTarjeta").hidden=!yo;
+  if(yo){
+    $("quien").textContent=yo.nombre;
+    $("sellos").innerHTML=Array.from({length:META},(_,i)=>i<yo.sellos?'<span class="si">✂</span>':`<span>${i+1}</span>`).join("");
+    $("estado").textContent=yo.sellos>=META?"Tu próximo corte es gratis.":`Te faltan ${META-yo.sellos} cortes para uno gratis.`;
+    $("qr").innerHTML="";if(window.QRCode)new QRCode($("qr"),{text:"BRB-"+yo.id,width:150,height:150});
+  }
+  $("horas").innerHTML="";
+  for(let h=ABRE;h<CIERRA;h++){
+    const t=String(h).padStart(2,"0")+":00", b=document.createElement("button");
+    b.type="button";b.textContent=t;b.disabled=!futuro({dia,hora:t})||ocupadas.includes(t);
+    if(b.disabled&&hora===t)hora="";
+    b.setAttribute("aria-pressed",hora===t);b.onclick=intentar(async()=>{hora=t;await pintar()});
+    $("horas").append(b);
+  }
+  $("misTurnos").replaceChildren(...(mio?[fila(`${mio.dia} a las ${mio.hora}`,"Cancelar",()=>api.cancelar(yo.id))]:[]));
+  $("agenda").replaceChildren(...agenda.map(t=>fila(`${t.dia} ${t.hora}, ${t.nombre}`,"Quitar",()=>api.cancelar(t.uid))));
+  if(!agenda.length)$("agenda").textContent="Todavía no hay turnos.";
+  $("clave").hidden=jefe;$("panel").hidden=!jefe;
+}
+async function apagar(){const c=camara;camara=null;if(c)try{await c.stop();c.clear()}catch(e){}}
+function ver(v){
+  apagar();avisar("");$("menu").hidden=true;
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+  document.querySelector(".portada").hidden=document.querySelector("nav").hidden=v==="listo";
+  ["tarjeta","turnos","barbero","listo"].forEach(x=>$("v-"+x).hidden=x!==v);
+  pintar().catch(()=>avisar("Sin conexión."));
+}
+async function marcar(c){
+  if(!c)falla("No existe esa tarjeta.");
+  if(Date.now()-(c.ultimo||0)<18e5)falla("A este cliente ya se le marcó hace menos de 30 minutos.");
+  anterior=c;const nuevo=c.sellos>=META?0:c.sellos+1;
+  await api.poner(c.id,nuevo,Date.now());$("deshacer").hidden=false;
+  avisar(nuevo?`${c.nombre}: ${nuevo} de ${META}. Cobrar $${PRECIO}.`:`Corte gratis para ${c.nombre}.`);
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>ver(b.dataset.v));
+document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>ver(b.dataset.ir));
+$("abrirMenu").onclick=()=>$("menu").hidden=!$("menu").hidden;
+$("campana").onclick=intentar(async()=>{const t=await api.miTurno();avisar(t?`Tu próximo turno: ${t.dia} a las ${t.hora}.`:"No tienes turnos pendientes.")});
+$("registro").onsubmit=intentar(async()=>{const n=$("nom").value.trim();if(!n)falla("Escribe tu nombre.");await api.entrar(n,$("tel").value,$("llave").value);$("registro").reset();await pintar()});
+$("salir").onclick=$("cerrar").onclick=intentar(async()=>{await apagar();await api.salir();await pintar()});
+$("dia").onchange=intentar(pintar);
+$("reserva").onsubmit=intentar(async()=>{
+  if(!yo){ver("tarjeta");return avisar("Primero crea tu tarjeta.")}
+  const dia=$("dia").value;
+  if(!hora||!futuro({dia,hora}))falla("Elige una hora disponible.");
+  await api.reservar(dia,hora);
+  $("resumen").textContent=`Fecha: ${dia.split("-").reverse().join("/")}\nHora: ${hora}\nServicio: Corte, $${PRECIO}`;
+  hora="";ver("listo");scrollTo(0,0)});
+$("inicio").onclick=()=>ver("tarjeta");
+$("clave").onsubmit=intentar(async()=>{await api.barbero($("correo").value,$("pin").value);$("clave").reset();await pintar()});
+$("manual").onsubmit=intentar(async()=>{await marcar(await api.buscar($("codigo").value.trim()));$("codigo").value=""});
+$("deshacer").onclick=intentar(async()=>{await api.poner(anterior.id,anterior.sellos,anterior.ultimo||0);$("deshacer").hidden=true;avisar("Sello deshecho.")});
+$("escanear").onclick=intentar(async()=>{
+  if(camara)return;
+  const c=camara=new Html5Qrcode("lector");let leido=false;
+  try{await c.start({facingMode:"environment"},{fps:8,qrbox:200},intentar(async texto=>{
+    if(leido)return;leido=true;await apagar();await marcar(await api.cliente(texto.replace("BRB-","")))}))}
+  catch(e){camara=null;falla("No se pudo abrir la cámara.")}
+});
+$("dia").min=$("dia").value=hoy();
+if(FIREBASE){$("correo").hidden=false;$("pin").placeholder="Contraseña"}
+api.inicio().then(pintar);
+</script>
+</body>
+</html>
