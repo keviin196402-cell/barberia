@@ -283,7 +283,7 @@ function nube(){
 const api=FIREBASE?nube():local();
 
 function avisar(t){$("aviso").textContent=t;clearTimeout(reloj);if(t)reloj=setTimeout(()=>$("aviso").textContent="",4000)}
-const intentar=f=>async e=>{e?.preventDefault();const b=e?.submitter;if(b){if(b.disabled)return;b.disabled=true}
+const intentar=f=>async e=>{e?.preventDefault?.();const b=e?.submitter;if(b){if(b.disabled)return;b.disabled=true}
   try{await f(e)}catch(x){avisar((!x.code&&x.message)||"No se pudo completar. Revisa tu conexión y tus datos.")}finally{if(b)b.disabled=false}};
 // Pide un segundo toque antes de borrar
 function fila(texto,boton,accion){
