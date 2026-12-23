@@ -106,8 +106,8 @@ label:has(+[hidden]){display:none}
 .premio{display:flex;gap:12px;align-items:center;border:1px solid #c9a14a88;border-radius:14px;padding:11px 14px;background:#c9a14a14;font-size:.9rem;color:#e9dcbc}
 .premio i{font-style:normal;font-size:1.5rem;color:var(--oro-claro)}
 .premio strong{display:block;color:var(--oro-claro)}
-.tarjeta:has(.sellos span:nth-child(10).si) .premio{background:var(--metal);color:var(--grafito)}
-.tarjeta:has(.sellos span:nth-child(10).si) .premio *{color:var(--grafito)}
+.tarjeta.hayPremio .premio,.tarjeta:has(.sellos span:nth-child(10).si) .premio{background:var(--metal);color:var(--grafito)}
+.tarjeta.hayPremio .premio *,.tarjeta:has(.sellos span:nth-child(10).si) .premio *{color:var(--grafito)}
 #qr{background:#fff;padding:12px;width:max-content;margin:18px auto 0;border-radius:16px;border:3px solid var(--oro);box-shadow:0 0 0 5px #17181a,0 0 0 6px #c9a14a66}
 .tarjeta>p:not([id]){font-size:.88rem;color:#cbbd9b}
 
@@ -239,6 +239,84 @@ ol.rejilla svg{width:40px;height:40px;padding:8px;border:1px solid var(--o);bord
 @media(hover:hover){ol.rejilla li:hover,#precios li:hover,.galeria figure:hover{transform:translateY(-4px);border-color:var(--o);box-shadow:0 14px 30px #0008}.galeria figure:hover img{transform:scale(1.04)}}
 @media(max-width:760px){ol.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+/* Acabado visual VALRONI (solo estilos) */
+:root{--carbon:#0b0a09;--panel:#141210;--laton:#d9a441;--luz:#f6d58a;--hueso:#f7f1e3;--humo:#b9ad96;--filo:#d9a44130;
+--metal:linear-gradient(120deg,#f8dfa0,#d9a441 48%,#f1c872 70%,#a97a25)}
+body{background:radial-gradient(ellipse 80% 500px at 50% 100vh,#d9a44114,transparent),var(--carbon);color:var(--hueso);-webkit-font-smoothing:antialiased}
+h1,h2{text-wrap:balance}
+/* Portada */
+.portada{isolation:isolate}
+.portada h1{font-size:clamp(3.4rem,15vw,8.5rem);line-height:.95;letter-spacing:.06em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 22px #000c);padding-bottom:4px}
+.portada .lema{color:var(--hueso);font-size:clamp(1.05rem,4.4vw,1.35rem);text-shadow:0 2px 12px #000}
+.portada .logo{box-shadow:0 0 0 1px var(--laton),0 0 0 7px #0b0a0999,0 0 0 8px var(--filo),0 18px 40px #000c}
+.portada::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(115deg,var(--laton) 0 14px,var(--carbon) 14px 24px,var(--hueso) 24px 30px,var(--carbon) 30px 40px)}
+#reservarYa,.portada .ver{min-height:54px;border-radius:999px;padding:14px 34px;font-size:1.05rem}
+#reservarYa{margin-top:22px;box-shadow:0 10px 30px #d9a44155}
+.portada .ver{background:#0b0a0999;border:1px solid #f7f1e355;backdrop-filter:blur(8px);margin-top:12px}
+@media(max-width:899px){.portada{padding-inline:20px;padding-bottom:40px}#reservarYa,.portada .ver{width:min(100%,340px)}}
+@media(min-width:900px){.portada{min-height:min(92vh,780px)}#reservarYa,.portada .ver{width:260px}}
+.tope{background:#0b0a09c9;box-shadow:0 8px 30px #0006}
+/* Pestañas siempre a mano */
+main>nav{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:4;background:#141210e6;backdrop-filter:blur(14px);border-color:var(--filo);border-radius:22px;box-shadow:0 14px 34px #000a}
+@media(min-width:900px){main>nav{top:72px}}
+main>nav button{border-radius:16px;border-color:transparent;color:var(--humo)}
+/* Formularios y paneles */
+main form:not(#manual),main #panel section,.resumen{background:linear-gradient(170deg,#1b1814,var(--panel) 60%);border:1px solid var(--filo);border-top:2px solid var(--laton);border-radius:22px;box-shadow:0 24px 60px #0009,inset 0 1px 0 #ffffff0a}
+main input,main select{border-radius:14px;min-height:54px}
+main input:focus,main select:focus{border-color:var(--laton)!important;box-shadow:0 0 0 4px #d9a44133}
+main label,#reserva>span{color:var(--hueso)}
+main input[type=date],main input[type=time]{color-scheme:dark}
+main button,#menu button{border-radius:14px}
+#registro button,#reserva>button,#manual button,#cfg>button,#cita button:not([type=button]){border-radius:999px;box-shadow:0 8px 24px #d9a4413d}
+.horas button{border-radius:999px}
+.deco{stroke:var(--laton)}
+.tarjeta{box-shadow:0 30px 60px #000c,0 0 50px #d9a44126}
+.marca strong{font-size:1.75rem}
+/* Secciones */
+.extra h2,main #local h2{color:var(--hueso);font-size:clamp(2rem,7vw,3rem);letter-spacing:.01em}
+.extra h2::before,#local h2::before{width:64px;height:3px;background:var(--metal)}
+ol.rejilla li{border-top:2px solid var(--laton);padding:22px 18px}
+.galeria figure{border-radius:20px;box-shadow:0 16px 36px #0008}
+.galeria img{aspect-ratio:3/4}
+.galeria figcaption{background:var(--panel);min-height:96px}
+.galeria a{color:var(--luz);font-weight:600;text-decoration:none;border-bottom:1px solid var(--laton)}
+#precios li{border-radius:20px;position:relative;overflow:hidden}
+#precios li::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--metal)}
+#local iframe{border:1px solid var(--filo);border-radius:20px;height:300px}
+.dos article{border-radius:20px}
+footer{margin-top:20px;padding:44px 16px 36px;background:#080706;border-top:2px solid var(--laton)}
+footer b{font-size:2.2rem;margin-bottom:6px}
+#aviso:not(:empty){background:#1b1814;border-radius:999px;text-align:center}
+@media(max-width:480px){main{padding-inline:14px}.galeria{gap:10px}.galeria figcaption{padding:10px}#precios strong{font-size:2.4rem}}
+/* Segunda pasada: menos cajas, jerarquía y ritmo */
+.extra,main #local{border-top:0;padding:56px 0}
+.extra h2::before,main #local h2::before{display:none}
+/* Pasos: cuatro sellos unidos, como la tarjeta */
+#contacto ol.rejilla{position:relative;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#contacto ol.rejilla li,#contacto ol.rejilla li:hover{position:relative;background:none;border:0;box-shadow:none;transform:none;padding:0;text-align:center;font-size:.9rem}
+#contacto ol.rejilla li::before{display:none}
+#contacto ol.rejilla li:not(:last-child)::after{content:"";position:absolute;top:32px;left:calc(50% + 38px);width:calc(100% - 64px);border-top:2px dashed #d9a44180}
+#contacto ol.rejilla svg{width:64px;height:64px;padding:17px;margin:0 auto 14px;background:#d9a4411a;border-width:2px}
+#contacto ol.rejilla b{font-size:1.15rem}
+@media(max-width:600px){#contacto ol.rejilla{grid-template-columns:1fr;gap:22px}
+#contacto ol.rejilla li{text-align:left;padding-left:84px;min-height:64px;font-size:1rem}
+#contacto ol.rejilla svg{position:absolute;left:0;top:0;margin:0}
+#contacto ol.rejilla li:not(:last-child)::after{left:31px;top:64px;width:0;height:22px;border-top:0;border-left:2px dashed #d9a44180}}
+/* Galería: foto completa, texto debajo */
+.galeria figure{border-radius:14px}
+.galeria img{aspect-ratio:4/5}
+/* Lista de precios como carta de barbería */
+main #precios{display:block;border-top:1px solid var(--laton)}
+main #precios li,main #precios li:hover{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;background:none;border:0;border-bottom:1px solid var(--filo);border-radius:0;box-shadow:none;transform:none;padding:20px 0}
+#precios li::before{display:none}
+#precios li>*{grid-column:1}
+#precios li>strong{grid-column:2;grid-row:1/span 3;align-self:center;margin:0}
+/* Horario y contacto sin caja */
+.dos article{background:none;border:0;border-top:1px solid var(--laton);border-radius:0;padding:28px 0 0}
+.dos{gap:40px}
+#v-tarjeta{margin-bottom:12px}
+</style>
 </head>
 <body>
 <header class="portada" id="arriba">
@@ -272,6 +350,9 @@ ol.rejilla svg{width:40px;height:40px;padding:8px;border:1px solid var(--o);bord
     <div class="sellos" id="sellos"></div>
     <div class="progreso" aria-label="Progreso de sellos"><div class="barra"><i></i></div><b></b></div>
     <p id="estado"></p>
+    <p id="promo" hidden></p>
+    <div id="misBonos"></div>
+    <p><a id="resena" target="_blank" rel="noopener" hidden>★ Dejar reseña en Google</a></p>
     <div class="premio"><i aria-hidden="true">★</i><div><strong>Premio VIP: 1 corte gratis</strong>Al completar tus 10 sellos.</div></div>
     <div id="qr"></div>
     <p style="text-align:center">Muestra este código al barbero.</p>
@@ -310,11 +391,17 @@ ol.rejilla svg{width:40px;height:40px;padding:8px;border:1px solid var(--o);bord
       <form id="manual"><label for="codigo">Celular del cliente</label><input id="codigo" placeholder="O escribe el celular del cliente" inputmode="numeric"><button>Marcar corte</button></form>
     </section>
     <button id="cerrar" style="margin-bottom:12px">Cerrar sesión</button>
+    <label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="sinCita" style="width:auto;margin:0">Sin reserva: el corte ya se realizó</label>
+    <button type="button" id="verBonos">Ver bonos (usa el teléfono escrito)</button>
+    <div id="bonosCli"></div>
+    <button type="button" id="canjear" hidden style="margin-bottom:12px"></button>
     <button id="deshacer" hidden style="margin-bottom:20px">Deshacer último sello</button>
     <section><h2>Agenda</h2><label>Vista<select id="vista"><option value="dia">Diaria</option><option value="semana">Semanal</option><option value="mes">Mensual</option></select></label><label>Fecha<input id="fecha" type="date" ></label><label>Barbero<select id="fBarbero"></select></label><label>Estado<select id="fEstado"></select></label><button type="button" id="nueva">Crear cita</button><p id="negocio" style="white-space:pre-line"></p><div id="agenda"></div></section>
 <section><h2>Clientes</h2><input id="busca" type="search" placeholder="Nombre o celular" aria-label="Buscar cliente"><button type="button" id="verCli">Ver clientes</button><div id="listaCli"></div></section>
 <form id="cita" hidden><h2 id="eTitulo"></h2><label>Cliente<input id="eNom" type="text" required maxlength="40"></label><label>Celular<input id="eTel" type="tel" pattern="[0-9]{10}" title="10 dígitos"></label><label>Servicio<select id="eServ"></select></label><label>Barbero<select id="eBar"></select></label><label>Fecha<input id="eDia" type="date" ></label><label>Hora<input id="eHora" type="time" step="900"></label><label>Estado<select id="eEst"></select></label><button>Guardar cita</button><button type="button" id="eBorrar" hidden>Eliminar cita</button><button type="button" id="eCerrar">Cerrar sin guardar</button><p id="eHist"></p></form>
-<section><h2>Horarios y servicios</h2><button type="button" id="verCfg">Configurar</button><form id="cfg"></form></section>
+<section><h2>Horarios y servicios</h2><button type="button" id="verStats">Ver estadísticas</button><div id="stats"></div>
+    <input id="textoPromo" maxlength="120" placeholder="Promoción de la semana"><button type="button" id="publicar">Publicar promoción</button>
+    <button type="button" id="verCfg">Configurar</button><form id="cfg"></form></section>
   </div>
 </div>
 <div class="extra" id="contacto"><h2>Cómo funciona</h2><ol class="rejilla"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg><b>Reserva</b>Escoge tu turno.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 8a2 2 0 100 4 2 2 0 000-4z"/></svg><b>Visítanos</b>Disfruta tu corte.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg><b>Sella</b>Muestra tu código QR.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4zM12 10v11M3 7h18v3H3zM12 7C9 2 5 4 8 7M12 7c3-5 7-3 4 0"/></svg><b>Gana</b>El corte gratis es tuyo.</li></ol></div>
@@ -327,21 +414,24 @@ ol.rejilla svg{width:40px;height:40px;padding:8px;border:1px solid var(--o);bord
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-functions-compat.js"></script>
 <script>
 // 1) Pega aquí la configuración web de Firebase. Con null funciona en modo de prueba.
 const FIREBASE={apiKey:"AIzaSyAlhH-TB2y1aa6rssMIPouZ_0bZd4R5BRs",authDomain:"basxtian-14a0d.firebaseapp.com",projectId:"basxtian-14a0d",storageBucket:"basxtian-14a0d.firebasestorage.app",messagingSenderId:"524101428448",appId:"1:524101428448:web:531bf33626326bdc705c85"};
+const RESENA=""; // pega aquí el enlace de reseña de Google
 const META=10, ABRE=9, CIERRA=19, PRECIO=5;
 const $=id=>document.getElementById(id);
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const hoy=()=>ahora().slice(0,10);
-function paso(c){if(Date.now()-(c.ultimo||0)<18e5)falla("A este cliente ya se le marcó hace menos de 30 minutos.");return c.sellos>=META?0:c.sellos+1}
+const tarjetaDe=c=>({sellos:(c.sellos||0)%META,premios:(c.premios||0)+Math.floor((c.sellos||0)/META)});
+const servidor=async(n,d)=>(await firebase.functions().httpsCallable(n)(d)).data;
 const falla=m=>{throw new Error(m)};
-let yo=null, jefe=false, rol="", hora="", anterior=null, camara=null, reloj;
+let yo=null, jefe=false, rol="", hora="", anterior=null, premio=null, camara=null, reloj;
 
 // Borra de la pantalla todo dato del panel
 function limpiarPanel(){
   $("agenda").replaceChildren();$("cfg").replaceChildren();$("cita").reset();$("cita").hidden=true;$("eHist").textContent="";
-  $("manual").reset();$("busca").value="";$("listaCli").replaceChildren();$("negocio").textContent="";$("deshacer").hidden=true;editando=anterior=null;
+  $("manual").reset();$("busca").value="";$("listaCli").replaceChildren();$("negocio").textContent="";$("deshacer").hidden=$("canjear").hidden=true;$("bonosCli").replaceChildren();$("stats").replaceChildren();$("sinCita").checked=false;editando=anterior=premio=null;
 }
 function cerrarPanel(){jefe=false;rol="";$("panel").hidden=true;$("clave").hidden=false;limpiarPanel()}
 
@@ -360,8 +450,11 @@ function local(){
     async buscar(tel){return ver(tel)},
     async cliente(id){return ver(id)},
     async clientes(){return Object.keys(db.clientes).map(ver)},
-    async sellar(id){const c=ver(id),nuevo=paso(c);Object.assign(db.clientes[id],{sellos:nuevo,ultimo:Date.now()});save();return{...c,nuevo}},
-    async poner(id,sellos,ultimo){Object.assign(db.clientes[id],{sellos,ultimo});save()}
+    async sellar(id){const c=ver(id),a=tarjetaDe(c);if(Date.now()-(c.ultimo||0)<18e5)falla("A este cliente ya se le marcó hace menos de 30 minutos.");
+      let sellos=a.sellos+1,premios=a.premios;if(sellos===META){sellos=0;premios++}
+      const op=String(Date.now());Object.assign(db.clientes[id],{sellos,premios,ultimo:Date.now(),op,antes:{...a,ultimo:c.ultimo||0}});save();return{op,sellos,premios,precio:null,gano:!sellos}},
+    async canjear(id,op){const c=ver(id),a=tarjetaDe(c);if((c.op||"")!==op||!a.premios)falla("No hay premio por canjear.");Object.assign(db.clientes[id],{sellos:a.sellos,premios:a.premios-1,op:String(Date.now())});save()},
+    async deshacer(id,op){const c=ver(id);if(c.op!==op)falla("La tarjeta cambió.");Object.assign(db.clientes[id],c.antes,{op:""});save()}
   };
 }
 
@@ -404,15 +497,17 @@ function nube(){
     async buscar(tel){const q=await fs.collection("clientes").where("tel","==",tel).get();return q.empty?null:{id:q.docs[0].id,...q.docs[0].data()}},
     cliente:id=>leer("clientes",id),
     clientes:async()=>(await fs.collection("clientes").get()).docs.map(x=>({id:x.id,...x.data()})),
-    sellar:id=>fs.runTransaction(async x=>{const d=await x.get(doc("clientes",id));if(!d.exists)falla("No existe esa tarjeta.");const c={id,...d.data()},nuevo=paso(c);x.update(doc("clientes",id),{sellos:nuevo,ultimo:Date.now()});return{...c,nuevo}}),
-    poner:(id,sellos,ultimo)=>doc("clientes",id).update({sellos,ultimo})
+    sellar:(id,sinCita)=>servidor("tarjeta",{accion:"sellar",clienteId:id,sinCita}),
+    canjear:(id,op)=>servidor("tarjeta",{accion:"canjear",clienteId:id,op}),
+    deshacer:(id,op)=>servidor("tarjeta",{accion:"deshacer",clienteId:id,op})
   };
 }
 const api=FIREBASE?nube():local();
+api.promo=async()=>{if(!FIREBASE)return null;const d=await firebase.firestore().collection("config").doc("promo").get();return d.exists?d.data():null};
 
 function avisar(t){$("aviso").textContent=t;clearTimeout(reloj);if(t)reloj=setTimeout(()=>$("aviso").textContent="",4000)}
 const intentar=f=>async e=>{e?.preventDefault?.();const b=e?.submitter||(e?.currentTarget?.tagName==="BUTTON"?e.currentTarget:null);if(b){if(b.disabled)return;b.disabled=true;b.setAttribute("aria-busy","true")}
-  try{await f(e)}catch(x){avisar((!x.code&&x.message)||"No se pudo completar. Revisa tu conexión y tus datos.")}finally{if(b){b.disabled=false;b.removeAttribute("aria-busy")}}};
+  try{await f(e)}catch(x){avisar(((!x.code||(x.code.startsWith("functions/")&&x.code!=="functions/internal"))&&x.message)||"No se pudo completar. Revisa tu conexión y tus datos.")}finally{if(b){b.disabled=false;b.removeAttribute("aria-busy")}}};
 // Pide un segundo toque antes de borrar
 function fila(texto,boton,accion){
   const d=document.createElement("div"),s=document.createElement("span"),b=document.createElement("button");
@@ -498,21 +593,10 @@ function agendaNube(){
     guardarCfg:c=>col("config").doc("agenda").set(c),
     async entre(a,b){return datos(await col("turnos").where("dia",">=",a).where("dia","<=",b).get()).map(normal)},
     async mios(){return yo?datos(await col("turnos").where("uid","==",yo.id).get()).map(normal):[]},
-    async borrar(t){const b=fs.batch();segmentos(t).forEach(n=>b.delete(col("ocupados").doc(n.id)));b.delete(col("turnos").doc(t.id));await b.commit()},
+    async borrar(t){await servidor("borrarCita",{id:t.id})},
     async guardar(t,ant,que,previo){
-      revisar(t,ant,(await ocupadas(t.dia)).filter(o=>o.tid!==previo?.id));
-      const nuevos=segmentos(t), antes=ant?segmentos(ant):[];
-      if(previo)antes.push(...segmentos(previo));
-      for(const v of [ant,previo])if(v&&v.id===v.uid)antes.push({id:`${v.dia}_${v.hora}`});
-      // Transacción: si otra persona toma un segmento a la vez, solo una reserva entra
-      await fs.runTransaction(async x=>{
-        const s=await Promise.all(nuevos.map(n=>x.get(col("ocupados").doc(n.id))));
-        if(s.some(y=>y.exists&&![t.id,previo?.id].includes(y.data().tid)))falla("Esa hora ya está ocupada.");
-        antes.filter(a=>!nuevos.some(n=>n.id===a.id)).forEach(a=>x.delete(col("ocupados").doc(a.id)));
-        nuevos.forEach((n,i)=>{if(!s[i].exists||s[i].data().tid!==t.id){const{id,...v}=n;x.set(col("ocupados").doc(id),v)}});
-        x.set(col("turnos").doc(t.id),conHist(t,que));
-        if(previo)x.set(col("turnos").doc(previo.id),conHist({...previo,estado:"cancelada"},"reprogramada"));
-      });
+      const {id,dia,hora,bid,sid,estado,nombre,tel}=t;
+      await servidor("guardarCita",{id,dia,hora,bid,sid:sid||"corte",estado,nombre,tel,previoId:previo?.id||null});
     }
   };
 }
@@ -541,10 +625,15 @@ async function pintar(){
   $("registro").hidden=!!yo;$("miTarjeta").hidden=!yo;
   if(yo){
     $("quien").textContent=yo.nombre;
-    $("sellos").innerHTML=Array.from({length:META},(_,i)=>i<yo.sellos?'<span class="si">✂</span>':`<span>${i+1}</span>`).join("");
-    $("estado").textContent=yo.sellos>=META?"Tu próximo corte es gratis.":`Te faltan ${META-yo.sellos} cortes para uno gratis.`;
+    $("sellos").innerHTML=Array.from({length:META},(_,i)=>i<tarjetaDe(yo).sellos?'<span class="si">✂</span>':`<span>${i+1}</span>`).join("");
+    const tj=tarjetaDe(yo);$("sellos").closest(".tarjeta")?.classList.toggle("hayPremio",tj.premios>0);
+    $("estado").textContent=(tj.premios?`Tienes ${tj.premios} corte(s) gratis. `:"")+`Te faltan ${META-tj.sellos} cortes para ${tj.premios?"otro":"uno"} gratis.`;
     if(window.QRCode&&$("qr").dataset.id!==yo.id){$("qr").dataset.id=yo.id;$("qr").innerHTML="";new QRCode($("qr"),{text:"BRB-"+yo.id,width:150,height:150})}
   }
+  const promo=await api.promo().catch(()=>null);
+  $("promo").hidden=!(promo&&Date.now()-promo.cuando<7*864e5);$("promo").textContent=promo?"📣 "+promo.texto:"";
+  $("misBonos").replaceChildren(...(yo?.bonos||[]).filter(b=>b.usadas<b.total).map(b=>el("p",{},`Bono ${b.nombre}: quedan ${b.total-b.usadas} de ${b.total}`)));
+  $("resena").hidden=!RESENA;if(RESENA)$("resena").href=RESENA;
   opciones($("servicio"),CFG.servicios.map(s=>[s.id,`${s.n}, $${s.precio}, ${s.min} min`]));
   opciones($("barbero"),[["","Cualquiera disponible"],...CFG.barberos.map(b=>[b.id,b.n])]);
   const botones=[], libres=ocup.filter(o=>o.tid!==mio?.id);
@@ -705,13 +794,45 @@ function ver(v){
   ["tarjeta","turnos","barbero","listo"].forEach(x=>$("v-"+x).hidden=x!==v);
   pintar().catch(()=>avisar("Sin conexión."));
 }
-async function marcar(c){
-  if(!c)falla("No existe esa tarjeta.");
-  const cita=(await api.entre(hoy(),hoy())).find(t=>t.uid===c.id&&!libre_(t.estado));
-  anterior=await api.sellar(c.id);const nuevo=anterior.nuevo;
-  $("deshacer").hidden=false;
-  avisar(nuevo?`${c.nombre}: ${nuevo} de ${META}. ${cita?"Cobrar $"+cita.precio+".":"Cobra según el servicio."}`:`Corte gratis para ${c.nombre}.`);
+async function bono(c,datos){
+  const r=await servidor("tarjeta",{clienteId:c.id,op:c.op||"",...datos});
+  anterior={id:c.id,op:r.op};premio=null;$("canjear").hidden=true;$("deshacer").hidden=false;$("deshacer").textContent="Deshacer última operación";
+  await verBonos(await api.cliente(c.id));avisar("Bono actualizado.");
 }
+function verBonos(c){
+  const nombre=el("input",{placeholder:"Nombre del bono",maxLength:40}),total=el("select",{},...[5,10,20].map(n=>el("option",{value:n},n+" sesiones")));
+  $("bonosCli").replaceChildren(el("p",{},`Bonos de ${c.nombre}`),
+    ...(c.bonos||[]).filter(b=>b.usadas<b.total).map(b=>el("button",{type:"button",textContent:`Usar 1 sesión: ${b.nombre} (quedan ${b.total-b.usadas})`,onclick:intentar(()=>bono(c,{accion:"usar",bonoId:b.id}))})),
+    nombre,total,el("button",{type:"button",textContent:"Vender bono",onclick:intentar(()=>bono(c,{accion:"vender",nombre:nombre.value,total:+total.value}))}));
+}
+$("verBonos").onclick=intentar(async()=>{const c=await api.buscar($("codigo").value.trim());if(!c)falla("No existe esa tarjeta.");verBonos(c)});
+async function estadisticas(){
+  const dia=hoy(),cl=await api.clientes(),t=(await api.entre(sumar(dia,-55),dia)).filter(v=>v.estado==="finalizada");
+  if(rol!=="admin")return;
+  const semanas=Array.from({length:8},(_,i)=>{const a=sumar(dia,-55+i*7),b=sumar(a,6),v=t.filter(x=>x.dia>=a&&x.dia<=b);return `${a.slice(5)} a ${b.slice(5)}: ${v.length} cortes, $${v.reduce((n,x)=>n+ +x.precio,0)}`});
+  const cerca=cl.filter(c=>tarjetaDe(c).sellos>=7).map(c=>`${c.nombre} (le faltan ${META-tarjetaDe(c).sellos})`);
+  const mes=t.filter(x=>x.dia.startsWith(dia.slice(0,7)));
+  const resumen=`VALRONI, resumen ${dia.slice(0,7)}: ${mes.length} cortes, $${mes.reduce((n,x)=>n+ +x.precio,0)} en ingresos, ${cl.length} clientes, ${cerca.length} cerca del premio.`;
+  $("stats").replaceChildren(el("p",{},"Últimas 8 semanas"),...semanas.map(x=>el("p",{},x)),el("p",{},"Cerca del premio: "+(cerca.join(", ")||"nadie")),
+    el("a",{href:"https://wa.me/?text="+encodeURIComponent(resumen),target:"_blank",rel:"noopener"},"Enviar resumen del mes por WhatsApp"));
+}
+$("verStats").onclick=intentar(estadisticas);
+$("publicar").onclick=intentar(async()=>{await servidor("publicarPromo",{texto:$("textoPromo").value});$("textoPromo").value="";avisar("Promoción publicada.")});
+function ofrecer(c,op){
+  premio={id:c.id,op};$("canjear").textContent=`Canjear corte gratis de ${c.nombre}`;$("canjear").hidden=false;
+}
+async function marcar(c){
+  premio=null;$("canjear").hidden=true;
+  if(!c)falla("No existe esa tarjeta.");
+  verBonos(c);
+  const tj=tarjetaDe(c);
+  if(tj.premios)ofrecer(c,c.op||"");
+  const r=await api.sellar(c.id,$("sinCita").checked);
+  anterior={id:c.id,op:r.op};await verBonos(await api.cliente(c.id));$("sinCita").checked=false;$("deshacer").hidden=false;
+  if(r.premios)ofrecer(c,r.op);
+  avisar(`${c.nombre}: ${r.gano?"¡completó 10 sellos! Premio guardado.":r.sellos+" de "+META+"."} ${r.precio!=null?"Cobrar $"+r.precio+".":"Cobra según el servicio."}`);
+}
+$("canjear").onclick=intentar(async()=>{await api.canjear(premio.id,premio.op);premio=anterior=null;$("canjear").hidden=$("deshacer").hidden=true;avisar("Premio canjeado.")});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>ver(b.dataset.v));
 document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>ver(b.dataset.ir));
 $("abrirMenu").onclick=()=>$("menu").hidden=!$("menu").hidden;
@@ -721,10 +842,10 @@ $("salir").onclick=$("cerrar").onclick=intentar(async()=>{await apagar();cerrarP
 $("inicio").onclick=()=>ver("tarjeta");
 $("clave").onsubmit=intentar(async()=>{await api.barbero($("correo").value,$("pin").value);$("clave").reset();await pintar()});
 $("manual").onsubmit=intentar(async()=>{await marcar(await api.buscar($("codigo").value.trim()));$("codigo").value=""});
-$("deshacer").onclick=intentar(async()=>{await api.poner(anterior.id,anterior.sellos,anterior.ultimo||0);$("deshacer").hidden=true;avisar("Sello deshecho.")});
+$("deshacer").onclick=intentar(async()=>{await api.deshacer(anterior.id,anterior.op);await verBonos(await api.cliente(anterior.id));$("deshacer").hidden=true;avisar("Operación deshecha.")});
 $("verCli").onclick=intentar(async()=>{const q=$("busca").value.trim().toLowerCase(),l=(await api.clientes()).filter(c=>`${c.nombre} ${c.tel}`.toLowerCase().includes(q));
   if(!jefe)return;
-  $("listaCli").replaceChildren(...(l.length?l.map(c=>el("p",{},`${c.nombre}, ${c.tel}: ${c.sellos} de ${META} sellos`)):[el("p",{},"Sin resultados.")]))});
+  $("listaCli").replaceChildren(...(l.length?l.map(c=>el("p",{},`${c.nombre}, ${c.tel}: ${tarjetaDe(c).sellos} de ${META} sellos, premios: ${tarjetaDe(c).premios}, canjeados: ${c.canjes?.length||0}`)):[el("p",{},"Sin resultados.")]))});
 $("escanear").onclick=intentar(async()=>{
   if(camara)return;
   const c=camara=new Html5Qrcode("lector");let leido=false;
