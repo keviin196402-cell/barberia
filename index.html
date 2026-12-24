@@ -135,7 +135,7 @@ label:has(+[hidden]){display:none}
 
 [id^=v-]:not([hidden]){animation:entra .35s ease-out}
 .check{animation:pop .5s ease-out}
-@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.1)}}
 @media(max-width:360px){.tarjeta{padding:22px 16px}.marca strong{font-size:1.3rem}.horas{grid-template-columns:repeat(3,1fr)}.sellos{gap:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -146,18 +146,17 @@ label:has(+[hidden]){display:none}
 fieldset{margin:10px 0;border:1px solid var(--linea);border-radius:10px}summary{cursor:pointer;font-weight:600;padding:12px 0}input[type=checkbox]{width:24px;min-height:24px;display:block}#eHist,#resumen{white-space:pre-line}
 #local{margin-top:28px;text-align:center;overflow-wrap:anywhere}#local a{display:inline-block;padding:8px 0;color:var(--oro-oscuro);font-weight:600}body:has(#v-listo:not([hidden])) #local{display:none}
 #reservarYa{width:auto;margin-top:16px;padding:12px 34px}.lista{list-style:none;padding:0}.lista li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea)}#local iframe{width:100%;height:260px;border:0;border-radius:14px;margin-top:12px}
-</style>
-<style>
 :root{color-scheme:dark;--n:#080808;--o:#D9A441;--ol:#FFC65C;--s:#121110;--t:#f5efe2;--b:#d9a44140;--metal:linear-gradient(135deg,#FFC65C,#D9A441 60%,#a87820);box-sizing:border-box;background:var(--n);scroll-behavior:smooth;scroll-padding-top:70px}
 body{background:var(--n);color:var(--t)}
 main{max-width:1080px}
 main>nav,#v-tarjeta,#v-turnos,#v-barbero,#v-listo,#aviso:not(:empty){max-width:560px;margin-left:auto;margin-right:auto}
 main form,main section{background:var(--s);color:var(--t);border-color:var(--b)}
 #cfg,#cita{background:var(--s)}
-main input,main select{background-color:#0b0b0b!important;color:var(--t)!important;border-color:var(--b)!important}
+main :is(input,select):is(*,.x){background-color:#0b0b0b;color:var(--t);border-color:var(--b)}
 main h2,main label,summary{color:var(--t)}
 #local a,.lista li span+span{color:var(--ol)}
-.fila,.cita,.resumen,.horas button:not([aria-pressed=true]),.mes button{background:#191714!important;color:var(--t)!important}
+main :is(.fila,.cita,.resumen,.horas button:not([aria-pressed=true]),.mes button:not(.con)){background:#191714;color:var(--t)}
+.mes button.con{color:#080808}
 .tope{position:fixed;z-index:5;top:env(safe-area-inset-top,0px);left:0;right:0;display:none;justify-content:center;align-items:center;gap:4px;padding:10px;background:#080808d9;backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
 .tope a,.tope button,#menu a{width:auto;min-height:0;margin:0;padding:10px 14px;background:none;border:0;box-shadow:none;color:var(--t);font:500 .95rem Jost,sans-serif;text-decoration:none;cursor:pointer}
 .tope a:hover,.tope button:hover{color:var(--ol)}
@@ -181,7 +180,7 @@ body:has(#v-listo:not([hidden])) :is(.extra,.tope,footer){display:none}
 .portada>:not(.foto,.icono,#menu,.tope){position:relative;margin-left:0;margin-right:0}
 .portada .logo{width:110px;height:110px;margin:0 0 14px}
 .portada .lema{padding:0;font-size:1.25rem}.portada>.icono{top:75px}}
-@media(prefers-reduced-motion:no-preference){.portada h1,.portada .lema{animation:entra .8s both}@keyframes entra{from{opacity:0;transform:translateY(14px)}}}
+@media(prefers-reduced-motion:no-preference){.portada h1,.portada .lema{animation:entra .8s both}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* Dorado solo en acciones principales */
@@ -205,8 +204,6 @@ ol.rejilla{background:none;border:0;border-radius:0;gap:24px}ol.rejilla li{backg
 main #local,#contacto{display:grid;grid-template-columns:1fr 2fr;column-gap:48px;align-items:start}#local>:not(h2){grid-column:2;text-align:left}#local>h2{grid-row:1/span 30}}
 button[aria-busy="true"]{opacity:.6;cursor:progress}
 :focus-visible{outline:2px solid #FFC65C;outline-offset:2px}
-</style>
-<style>
 /* Rediseño premium */
 :root{--c1:#0f0e0d;--c2:#17150f;--borde:#d9a44133;--suave:#c2b8a3}
 main{padding-top:28px}
@@ -238,8 +235,6 @@ ol.rejilla svg{width:40px;height:40px;padding:8px;border:1px solid var(--o);bord
 .dos a{color:var(--ol)}
 @media(hover:hover){ol.rejilla li:hover,#precios li:hover,.galeria figure:hover{transform:translateY(-4px);border-color:var(--o);box-shadow:0 14px 30px #0008}.galeria figure:hover img{transform:scale(1.04)}}
 @media(max-width:760px){ol.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>
 /* Acabado visual VALRONI (solo estilos) */
 :root{--carbon:#0b0a09;--panel:#141210;--laton:#d9a441;--luz:#f6d58a;--hueso:#f7f1e3;--humo:#b9ad96;--filo:#d9a44130;
 --metal:linear-gradient(120deg,#f8dfa0,#d9a441 48%,#f1c872 70%,#a97a25)}
@@ -264,7 +259,7 @@ main>nav button{border-radius:16px;border-color:transparent;color:var(--humo)}
 /* Formularios y paneles */
 main form:not(#manual),main #panel section,.resumen{background:linear-gradient(170deg,#1b1814,var(--panel) 60%);border:1px solid var(--filo);border-top:2px solid var(--laton);border-radius:22px;box-shadow:0 24px 60px #0009,inset 0 1px 0 #ffffff0a}
 main input,main select{border-radius:14px;min-height:54px}
-main input:focus,main select:focus{border-color:var(--laton)!important;box-shadow:0 0 0 4px #d9a44133}
+main input:focus,main select:focus{border-color:var(--laton);box-shadow:0 0 0 4px #d9a44133}
 main label,#reserva>span{color:var(--hueso)}
 main input[type=date],main input[type=time]{color-scheme:dark}
 main button,#menu button{border-radius:14px}
@@ -316,6 +311,7 @@ main #precios li,main #precios li:hover{display:grid;grid-template-columns:minma
 .dos article{background:none;border:0;border-top:1px solid var(--laton);border-radius:0;padding:28px 0 0}
 .dos{gap:40px}
 #v-tarjeta{margin-bottom:12px}
+.aviso-datos{font-size:.85rem;color:var(--humo);margin:14px 0 0}#registro>.aviso-datos{grid-column:1/-1}.aviso-datos a{color:var(--luz)}
 </style>
 </head>
 <body>
@@ -343,6 +339,10 @@ main #precios li,main #precios li:hover{display:grid;grid-template-columns:minma
     <label for="tel">Celular</label><input id="tel" placeholder="Tu celular (10 dígitos)" inputmode="numeric" pattern="[0-9]{10}" required>
     <label for="llave">Clave</label><input id="llave" type="password" placeholder="Crea tu clave (mínimo 6)" minlength="6" required>
     <button><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Crear o abrir tarjeta</button>
+    <details class="aviso-datos"><summary>Cómo usamos tus datos</summary>
+    <p>VALRONI usa tu nombre y celular para crear tu tarjeta, gestionar tus turnos y registrar tus sellos y bonos. El personal de la barbería puede verlos. Se guardan en Firebase, un servicio de Google.</p>
+    <p>Para consultar, corregir o eliminar tus datos, escríbenos por <a href="https://wa.me/593992898390" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </details>
   </form>
   <div id="miTarjeta" class="tarjeta" hidden>
     <div class="marca"><strong>VALRONI</strong><span>Miembro VIP</span></div>
@@ -414,17 +414,14 @@ main #precios li,main #precios li:hover{display:grid;grid-template-columns:minma
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-functions-compat.js"></script>
 <script>
 // 1) Pega aquí la configuración web de Firebase. Con null funciona en modo de prueba.
 const FIREBASE={apiKey:"AIzaSyAlhH-TB2y1aa6rssMIPouZ_0bZd4R5BRs",authDomain:"basxtian-14a0d.firebaseapp.com",projectId:"basxtian-14a0d",storageBucket:"basxtian-14a0d.firebasestorage.app",messagingSenderId:"524101428448",appId:"1:524101428448:web:531bf33626326bdc705c85"};
 const RESENA=""; // pega aquí el enlace de reseña de Google
 const META=10, ABRE=9, CIERRA=19, PRECIO=5;
 const $=id=>document.getElementById(id);
-const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const hoy=()=>ahora().slice(0,10);
 const tarjetaDe=c=>({sellos:(c.sellos||0)%META,premios:(c.premios||0)+Math.floor((c.sellos||0)/META)});
-const servidor=async(n,d)=>(await firebase.functions().httpsCallable(n)(d)).data;
 const falla=m=>{throw new Error(m)};
 let yo=null, jefe=false, rol="", hora="", anterior=null, premio=null, camara=null, reloj;
 
@@ -449,6 +446,7 @@ function local(){
     async barbero(){falla("El acceso del personal requiere Firebase Authentication.")},
     async buscar(tel){return ver(tel)},
     async cliente(id){return ver(id)},
+    async verificar(id){db.clientes[id].verificado=true;save()},
     async clientes(){return Object.keys(db.clientes).map(ver)},
     async sellar(id){const c=ver(id),a=tarjetaDe(c);if(Date.now()-(c.ultimo||0)<18e5)falla("A este cliente ya se le marcó hace menos de 30 minutos.");
       let sellos=a.sellos+1,premios=a.premios;if(sellos===META){sellos=0;premios++}
@@ -466,6 +464,18 @@ function nube(){
   // La sesión del personal vive solo en memoria; la del cliente se recuerda como antes
   const PERSISTE=firebase.auth.Auth.Persistence;
   auth.onAuthStateChanged(u=>{if(!u&&jefe)cerrarPanel()});
+  const registrar=(tx,ref,accion)=>tx.set(ref.collection("registro").doc(),{accion,por:auth.currentUser.uid,cuando:firebase.firestore.FieldValue.serverTimestamp()});
+  // Cada operación se hace en una transacción y queda registrada
+  const operar=(id,accion,f)=>fs.runTransaction(async tx=>{
+    const ref=doc("clientes",id),c=(await tx.get(ref)).data();
+    if(!c)falla("No existe esa tarjeta.");
+    if(!c.verificado)falla("Primero verifica el celular del cliente.");
+    const a=tarjetaDe(c),x=await f(c,a,tx),op=nuevoId();
+    const antes={sellos:a.sellos,premios:a.premios,ultimo:c.ultimo||0,bonos:c.bonos||[],canjes:c.canjes||[],turno:x.turno||null};
+    tx.update(ref,{...x.cambios,op,antes});
+    registrar(tx,ref,accion);
+    return{op,...x.sale};
+  });
   return {
     inicio:()=>new Promise((ok,no)=>{const fin=auth.onAuthStateChanged(async u=>{fin();
       try{
@@ -496,10 +506,43 @@ function nube(){
       rol=claim;jefe=true},
     async buscar(tel){const q=await fs.collection("clientes").where("tel","==",tel).get();return q.empty?null:{id:q.docs[0].id,...q.docs[0].data()}},
     cliente:id=>leer("clientes",id),
+    verificar:id=>doc("clientes",id).update({verificado:true}),
     clientes:async()=>(await fs.collection("clientes").get()).docs.map(x=>({id:x.id,...x.data()})),
-    sellar:(id,sinCita)=>servidor("tarjeta",{accion:"sellar",clienteId:id,sinCita}),
-    canjear:(id,op)=>servidor("tarjeta",{accion:"canjear",clienteId:id,op}),
-    deshacer:(id,op)=>servidor("tarjeta",{accion:"deshacer",clienteId:id,op})
+    sellar:async(id,sinCita)=>{
+      let turno=null;
+      if(!sinCita){
+        const q=await fs.collection("turnos").where("uid","==",id).get();
+        turno=q.docs.find(d=>d.data().dia===hoy()&&["pendiente","confirmada","proceso"].includes(d.data().estado));
+        if(!turno)falla("No tiene reserva para hoy. Marca «Sin reserva» si el corte ya se hizo.");
+      }
+      return operar(id,"sellar",async(c,a,tx)=>{
+        if(Date.now()-(c.ultimo||0)<18e5)falla("A este cliente ya se le marcó hace menos de 30 minutos.");
+        let t=null;
+        if(turno){t=(await tx.get(turno.ref)).data();if(!t||t.estado==="finalizada")falla("Esa cita ya fue finalizada.")}
+        let sellos=a.sellos+1,premios=a.premios;if(sellos===META){sellos=0;premios++}
+        if(turno)tx.update(turno.ref,{estado:"finalizada"});
+        return{cambios:{sellos,premios,ultimo:Date.now()},turno:turno?{id:turno.id,estado:t.estado}:null,sale:{sellos,premios,precio:t?t.precio:null,gano:!sellos}};
+      });
+    },
+    canjear:(id,op)=>operar(id,"canjear",(c,a)=>{
+      if((c.op||"")!==op||!a.premios)falla("No hay premio por canjear.");
+      return{cambios:{sellos:a.sellos,premios:a.premios-1,canjes:[...(c.canjes||[]),ahora()]}};
+    }),
+    bono:(id,d)=>operar(id,d.accion,c=>{
+      if((c.op||"")!==d.op)falla("La tarjeta cambió. Vuelve a buscar al cliente.");
+      const bonos=(c.bonos||[]).map(b=>({...b}));
+      if(d.accion==="vender")bonos.push({id:nuevoId(),nombre:d.nombre,total:d.total,usadas:0});
+      else{const b=bonos.find(x=>x.id===d.bonoId);if(!b||b.usadas>=b.total)falla("Ese bono ya no tiene sesiones.");b.usadas++}
+      return{cambios:{bonos}};
+    }),
+    deshacer:(id,op)=>fs.runTransaction(async tx=>{
+      const ref=doc("clientes",id),c=(await tx.get(ref)).data();
+      if(!c||c.op!==op||!c.antes)falla("La tarjeta cambió.");
+      const {turno,...antes}=c.antes;
+      tx.update(ref,{...antes,op:""});
+      if(turno)tx.update(doc("turnos",turno.id),{estado:turno.estado});
+      registrar(tx,ref,"deshacer");
+    })
   };
 }
 const api=FIREBASE?nube():local();
@@ -593,10 +636,30 @@ function agendaNube(){
     guardarCfg:c=>col("config").doc("agenda").set(c),
     async entre(a,b){return datos(await col("turnos").where("dia",">=",a).where("dia","<=",b).get()).map(normal)},
     async mios(){return yo?datos(await col("turnos").where("uid","==",yo.id).get()).map(normal):[]},
-    async borrar(t){await servidor("borrarCita",{id:t.id})},
+    async borrar(t){
+      const lote=fs.batch();
+      lote.delete(col("turnos").doc(t.id));
+      segmentos(t).forEach(x=>lote.delete(col("ocupados").doc(x.id)));
+      await lote.commit();
+    },
     async guardar(t,ant,que,previo){
-      const {id,dia,hora,bid,sid,estado,nombre,tel}=t;
-      await servidor("guardarCita",{id,dia,hora,bid,sid:sid||"corte",estado,nombre,tel,previoId:previo?.id||null});
+      // Un documento por cada 15 minutos: dos personas no pueden tomar el mismo
+      await fs.runTransaction(async tx=>{
+        const nuevos=segmentos(t), viejos=[...(ant?segmentos(ant):[]),...(previo?segmentos(previo):[])];
+        const ids=[...new Set([...nuevos,...viejos].map(x=>x.id))], actual={};
+        for(const id of ids)actual[id]=(await tx.get(col("ocupados").doc(id))).data();
+        const mios=[t.id,previo?.id];
+        if(nuevos.some(x=>actual[x.id]&&!mios.includes(actual[x.id].tid)))falla("Esa hora ya está ocupada.");
+        const ref=col("turnos").doc(t.id), {id,...datosT}=conHist(t,que);
+        if(ant&&t.estado==="cancelada")tx.update(ref,{estado:"cancelada",hist:datosT.hist});
+        else tx.set(ref,datosT);
+        if(previo)tx.update(col("turnos").doc(previo.id),{estado:"cancelada",hist:conHist(previo,"reprogramada").hist});
+        for(const id of ids){
+          const n=nuevos.find(x=>x.id===id), r=col("ocupados").doc(id);
+          if(n){const {id:_,...d}=n;tx.set(r,d)}
+          else if(actual[id]&&mios.includes(actual[id].tid))tx.delete(r);
+        }
+      });
     }
   };
 }
@@ -627,7 +690,7 @@ async function pintar(){
     $("quien").textContent=yo.nombre;
     $("sellos").innerHTML=Array.from({length:META},(_,i)=>i<tarjetaDe(yo).sellos?'<span class="si">✂</span>':`<span>${i+1}</span>`).join("");
     const tj=tarjetaDe(yo);$("sellos").closest(".tarjeta")?.classList.toggle("hayPremio",tj.premios>0);
-    $("estado").textContent=(tj.premios?`Tienes ${tj.premios} corte(s) gratis. `:"")+`Te faltan ${META-tj.sellos} cortes para ${tj.premios?"otro":"uno"} gratis.`;
+    $("estado").textContent=(yo.verificado?"":"Verifica tu celular en el local para sumar sellos. ")+(tj.premios?`Tienes ${tj.premios} corte(s) gratis. `:"")+`Te faltan ${META-tj.sellos} cortes para ${tj.premios?"otro":"uno"} gratis.`;
     if(window.QRCode&&$("qr").dataset.id!==yo.id){$("qr").dataset.id=yo.id;$("qr").innerHTML="";new QRCode($("qr"),{text:"BRB-"+yo.id,width:150,height:150})}
   }
   const promo=await api.promo().catch(()=>null);
@@ -795,17 +858,25 @@ function ver(v){
   pintar().catch(()=>avisar("Sin conexión."));
 }
 async function bono(c,datos){
-  const r=await servidor("tarjeta",{clienteId:c.id,op:c.op||"",...datos});
+  const r=await api.bono(c.id,{op:c.op||"",...datos});
   anterior={id:c.id,op:r.op};premio=null;$("canjear").hidden=true;$("deshacer").hidden=false;$("deshacer").textContent="Deshacer última operación";
   await verBonos(await api.cliente(c.id));avisar("Bono actualizado.");
 }
 function verBonos(c){
+  if(!c)return;
+  if(!c.verificado){
+    const b=el("button",{type:"button",textContent:"Verificar celular"});
+    b.onclick=intentar(async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent="¿Confirmaste que este número es suyo?";return}
+      await api.verificar(c.id);await verBonos(await api.cliente(c.id));avisar("Celular verificado. Ya puedes marcar el corte.")});
+    $("bonosCli").replaceChildren(el("p",{},`${c.nombre}, ${c.tel}: sin verificar. Llámale o escríbele por WhatsApp antes de confirmar.`),b);
+    return;
+  }
   const nombre=el("input",{placeholder:"Nombre del bono",maxLength:40}),total=el("select",{},...[5,10,20].map(n=>el("option",{value:n},n+" sesiones")));
   $("bonosCli").replaceChildren(el("p",{},`Bonos de ${c.nombre}`),
     ...(c.bonos||[]).filter(b=>b.usadas<b.total).map(b=>el("button",{type:"button",textContent:`Usar 1 sesión: ${b.nombre} (quedan ${b.total-b.usadas})`,onclick:intentar(()=>bono(c,{accion:"usar",bonoId:b.id}))})),
-    nombre,total,el("button",{type:"button",textContent:"Vender bono",onclick:intentar(()=>bono(c,{accion:"vender",nombre:nombre.value,total:+total.value}))}));
+    nombre,total,el("button",{type:"button",textContent:"Vender bono",onclick:intentar(()=>{const n=nombre.value.trim();if(!n)falla("Escribe el nombre del bono.");return bono(c,{accion:"vender",nombre:n,total:+total.value})})}));
 }
-$("verBonos").onclick=intentar(async()=>{const c=await api.buscar($("codigo").value.trim());if(!c)falla("No existe esa tarjeta.");verBonos(c)});
+$("verBonos").onclick=intentar(async()=>{const c=await api.buscar(celular());if(!c)falla("No existe esa tarjeta.");verBonos(c)});
 async function estadisticas(){
   const dia=hoy(),cl=await api.clientes(),t=(await api.entre(sumar(dia,-55),dia)).filter(v=>v.estado==="finalizada");
   if(rol!=="admin")return;
@@ -817,14 +888,16 @@ async function estadisticas(){
     el("a",{href:"https://wa.me/?text="+encodeURIComponent(resumen),target:"_blank",rel:"noopener"},"Enviar resumen del mes por WhatsApp"));
 }
 $("verStats").onclick=intentar(estadisticas);
-$("publicar").onclick=intentar(async()=>{await servidor("publicarPromo",{texto:$("textoPromo").value});$("textoPromo").value="";avisar("Promoción publicada.")});
+$("publicar").onclick=intentar(async()=>{const texto=$("textoPromo").value.trim();if(!texto)falla("Escribe la promoción.");await firebase.firestore().collection("config").doc("promo").set({texto,cuando:Date.now()});$("textoPromo").value="";avisar("Promoción publicada.")});
 function ofrecer(c,op){
   premio={id:c.id,op};$("canjear").textContent=`Canjear corte gratis de ${c.nombre}`;$("canjear").hidden=false;
 }
+const celular=()=>{const t=$("codigo").value.trim();if(!/^[0-9]{10}$/.test(t))falla("Escribe un celular de 10 dígitos.");return t};
 async function marcar(c){
   premio=null;$("canjear").hidden=true;
   if(!c)falla("No existe esa tarjeta.");
   verBonos(c);
+  if(!c.verificado)return avisar("Primero verifica el celular de este cliente.");
   const tj=tarjetaDe(c);
   if(tj.premios)ofrecer(c,c.op||"");
   const r=await api.sellar(c.id,$("sinCita").checked);
@@ -838,19 +911,19 @@ document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>ver(b.dataset.ir
 $("abrirMenu").onclick=()=>$("menu").hidden=!$("menu").hidden;
 $("campana").onclick=intentar(async()=>{const t=await api.miTurno();avisar(t?`Tu próximo turno: ${t.dia} a las ${t.hora}.`:"No tienes turnos pendientes.")});
 $("registro").onsubmit=intentar(async()=>{const n=$("nom").value.trim();if(!n)falla("Escribe tu nombre.");await api.entrar(n,$("tel").value,$("llave").value);$("registro").reset();await pintar()});
-$("salir").onclick=$("cerrar").onclick=intentar(async()=>{await apagar();cerrarPanel();avisar("");await api.salir();await pintar()});
+$("salir").onclick=$("cerrar").onclick=intentar(async()=>{await apagar();cerrarPanel();avisar("");await api.salir();hora="";$("quien").textContent=$("resumen").textContent="";$("qr").innerHTML="";delete $("qr").dataset.id;await pintar()});
 $("inicio").onclick=()=>ver("tarjeta");
 $("clave").onsubmit=intentar(async()=>{await api.barbero($("correo").value,$("pin").value);$("clave").reset();await pintar()});
-$("manual").onsubmit=intentar(async()=>{await marcar(await api.buscar($("codigo").value.trim()));$("codigo").value=""});
-$("deshacer").onclick=intentar(async()=>{await api.deshacer(anterior.id,anterior.op);await verBonos(await api.cliente(anterior.id));$("deshacer").hidden=true;avisar("Operación deshecha.")});
+$("manual").onsubmit=intentar(async()=>{await marcar(await api.buscar(celular()));$("codigo").value=""});
+$("deshacer").onclick=intentar(async()=>{await api.deshacer(anterior.id,anterior.op);await verBonos(await api.cliente(anterior.id));premio=anterior=null;$("deshacer").hidden=$("canjear").hidden=true;avisar("Operación deshecha.")});
 $("verCli").onclick=intentar(async()=>{const q=$("busca").value.trim().toLowerCase(),l=(await api.clientes()).filter(c=>`${c.nombre} ${c.tel}`.toLowerCase().includes(q));
   if(!jefe)return;
-  $("listaCli").replaceChildren(...(l.length?l.map(c=>el("p",{},`${c.nombre}, ${c.tel}: ${tarjetaDe(c).sellos} de ${META} sellos, premios: ${tarjetaDe(c).premios}, canjeados: ${c.canjes?.length||0}`)):[el("p",{},"Sin resultados.")]))});
+  $("listaCli").replaceChildren(...(l.length?l.map(c=>el("p",{},`${c.nombre}, ${c.tel}: ${tarjetaDe(c).sellos} de ${META} sellos, premios: ${tarjetaDe(c).premios}, canjeados: ${c.canjes?.length||0}${c.verificado?"":" (sin verificar)"}`)):[el("p",{},"Sin resultados.")]))});
 $("escanear").onclick=intentar(async()=>{
   if(camara)return;
   const c=camara=new Html5Qrcode("lector");let leido=false;
   try{await c.start({facingMode:"environment"},{fps:8,qrbox:200},intentar(async texto=>{
-    if(leido)return;leido=true;await apagar();await marcar(await api.cliente(texto.replace("BRB-","")))}))}
+    if(leido)return;leido=true;await apagar();const m=/^BRB-([A-Za-z0-9_-]{1,128})$/.exec(texto);if(!m)falla("Ese código no es una tarjeta VALRONI.");await marcar(await api.cliente(m[1]))}))}
   catch(e){camara=null;falla("No se pudo abrir la cámara.")}
 });
 $("reservarYa").onclick=()=>{ver("turnos");$("reserva").scrollIntoView({behavior:"smooth"})};
